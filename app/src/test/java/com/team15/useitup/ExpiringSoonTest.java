@@ -14,7 +14,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/** Which pantry items the daily reminder lists (FR-03). */
 public class ExpiringSoonTest {
 
     private static final LocalDate TODAY = LocalDate.of(2026, 11, 24);
