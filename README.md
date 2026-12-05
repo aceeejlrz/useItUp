@@ -146,8 +146,13 @@ The tests are explained in [TESTING.md](TESTING.md).
 
 ## Verification
 
-Local JVM tests cover expiry logic, ingredient matching, reminder times and TheMealDB
-mapping. `RoomPersistenceTest` uses its own on-disk test database and checks:
+Local JVM tests cover expiry logic, which items the daily reminder lists (`ExpiringSoonTest`),
+ingredient matching, reminder times and TheMealDB mapping. Instrumented tests cover the Room
+DAOs (`DaoTest`: sorting, every stored field and replacing whole lists), the pantry
+add/edit/delete/Undo flow and form validation (`PantryFlowTest`, Espresso), turning reminders
+off and on in Settings (`SettingsReminderTest`, Espresso), the expiry worker, database survival
+across process death and application initialization. `RoomPersistenceTest` uses its own
+on-disk test database and checks:
 
 - First-launch seeding and no reseeding after every list is emptied.
 - Pantry create/update/delete/Undo, original metadata and IDs after reopening.
@@ -180,16 +185,16 @@ fixtures; the explicit script performs the process-death phases. Gradle reports 
 `app/build/reports/tests/`, `app/build/reports/androidTests/connected/` and
 `app/build/reports/lint-results-debug.html`.
 
-Verified on 2026-11-06 with the Medium Phone emulator, Android 17 / API 37:
+Verified on 2026-12-04 with the Medium Phone emulator, Android 17 / API 37:
 
 | Check | Result |
 | --- | --- |
-| `:app:build` (debug/release APKs and lint) | Passed; lint: 0 errors, 19 existing warnings |
-| `:app:test` | 20 unit tests passed |
-| `:app:connectedDebugAndroidTest` | 15 tests passed, none skipped |
-| Force-stop script | Passed: reopened pantry UI, persisted shopping/full recipe, cold worker notification and recipe detail |
+| `:app:build` (debug/release APKs and lint) | Passed; lint: 0 errors, 22 warnings |
+| `:app:test` | 25 unit tests passed |
+| `:app:connectedDebugAndroidTest` | 30 tests passed, none skipped |
+| Force-stop script | Last run on 2026-11-06: passed (reopened pantry UI, persisted shopping/full recipe, cold worker notification and recipe detail) |
 
-All requested checks were executed. Physical devices and API 26–36 were not tested.
+Physical devices and API 26–36 were not tested.
 
 ## Remaining work
 
