@@ -130,6 +130,21 @@ ingredients and instructions are available. Saved recipes are looked up locally 
 and remain readable after the network cache/process is gone. Image URLs are retained;
 offline photos still depend on Glide's image cache, while recipe text is fully local.
 
+## Daily reminders
+
+The app reminds you once a day about food that is about to expire.
+
+- **When:** every day around the time set in Settings (default 6 PM).
+- **What:** one notification listing the items that expire within the alert window
+  (default 3 days). Tapping it opens the Pantry.
+- **How:** WorkManager runs `ExpiryCheckWorker` in the background, even when the app is closed.
+- **Settings:** turning **Daily reminder** off stops the reminders. Changing the time moves
+  the next reminder.
+- **Permission:** on Android 13 and newer, the app asks to allow notifications after you add
+  your first item.
+
+The tests are explained in [TESTING.md](TESTING.md).
+
 ## Verification
 
 Local JVM tests cover expiry logic, ingredient matching, reminder times and TheMealDB
