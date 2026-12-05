@@ -6,8 +6,8 @@ recipes for later, and maintain a shopping list. Daily reminders use WorkManager
 food that will expire soon.
 
 The app uses Java, XML layouts, Material components, LiveData, Room, Retrofit/TheMealDB,
-Glide and WorkManager. **Prompt 1: Room Database — Cem** adds persistent pantry items,
-shopping items and complete saved recipes while preserving the existing repository API.
+Glide and WorkManager. Room stores pantry items, shopping items and complete saved recipes
+on the device, so they survive a restart.
 
 ## Setup
 
@@ -15,7 +15,7 @@ shopping items and complete saved recipes while preserving the existing reposito
 2. Install Android SDK Platform **37** (the SDK folder may be named `android-37.0`), platform
    tools and an emulator system image. The minimum supported Android version is API 26.
 3. The checked-in `gradle/gradle-daemon-jvm.properties` selects **JDK 25** for the Gradle
-   daemon; Gradle can provision it using the configured toolchain resolver. This branch
+   daemon; Gradle can provision it using the configured toolchain resolver. The app
    was built with a JDK 21 launcher, a JDK 25 daemon, Gradle 9.6.0 and Android Gradle Plugin
    9.4.1. Java source compatibility remains 17. Use the Gradle wrapper; no global Gradle
    installation is needed.
@@ -35,8 +35,7 @@ Windows PowerShell commands (use `./gradlew` on macOS/Linux):
 ```
 
 `build` also builds release and runs lint. The release APK is unsigned. Debug APKs are in
-`app/build/outputs/apk/debug/`. `.idea/`, local SDK settings and build outputs are excluded
-from new changes; existing IDE files inherited from master are not modified by this task.
+`app/build/outputs/apk/debug/`. Local SDK settings and build outputs are not committed.
 
 ## Project structure
 
@@ -114,7 +113,7 @@ migration fallback; future schema changes must increment the version and add mig
 
 ### Saving TheMealDB meals
 
-Once lookup returns a complete `Recipe`, a teammate can save it directly:
+Once lookup returns a complete `Recipe`, it can be saved directly:
 
 ```java
 AppRepository repository = AppRepository.get();
@@ -202,5 +201,6 @@ All requested checks were executed. Physical devices and API 26–36 were not te
 - Broaden device testing across API 26–36, accessibility settings and real devices; review
   the existing lint warnings and configure release signing as a team.
 
-TheMealDB search, reminder scheduling and the existing screen designs remain the respective
-teammates' work. This change only connects the saved-state and cold-start paths to Room.
+## Team
+
+Team 15: Cem Dudu, Jezrel Dela Cruz, Benz Stephen Farinas and Jared-Ian Duldulao.
