@@ -48,19 +48,22 @@ QA lead: Jared-Ian Duldulao
 
 Write O for pass, or X and the GitHub issue number for a fail.
 
-| | API 26 | API 33 | API 36 |
-|---|---|---|---|
-| Unit tests | | | |
-| Emulator tests | | | |
-| Manual 1 | | | |
-| Manual 2 | n/a | | |
-| Manual 3 | n/a | | |
-| Manual 4 | | | |
-| Manual 5 | | | |
-| Manual 6 | | | |
-| Manual 7 | | | |
-| Manual 8 | | | |
-| Manual 9 | | | |
+| | API 26 | API 33 | API 34 | API 36 |
+|---|---|---|---|---|
+| Unit tests | | | O | |
+| Emulator tests | | | O | |
+| Manual 1 | | | | |
+| Manual 2 | n/a | | | |
+| Manual 3 | n/a | | | |
+| Manual 4 | | | O | |
+| Manual 5 | | | O | |
+| Manual 6 | | | O | |
+| Manual 7 | | | O | |
+| Manual 8 | | | | |
+| Manual 9 | | | | |
+
+API 34: Pixel 7 emulator, 4 Dec 2026 (Benz). 25 unit tests and 30 emulator tests passed.
+Manual 4–7 were run with Chicken breast + Spinach.
 
 ## Bugs found
 
