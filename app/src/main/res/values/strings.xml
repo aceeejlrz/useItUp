@@ -190,7 +190,7 @@
     <string name="permission_blocked">Notifications are blocked</string>
     <string name="manage">Manage</string>
     <string name="pref_test_title">Send a test reminder</string>
-    <string name="pref_test_summary">Prototype only: shows the expiry notification now</string>
+    <string name="pref_test_summary">Shows the expiry reminder now</string>
     <string name="pref_cat_about">About</string>
     <string name="about_version_title">UseItUp %s</string>
     <string name="about_version_summary">COMP3074 Final Project · Team 15</string>
